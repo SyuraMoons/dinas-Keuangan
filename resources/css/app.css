@@ -9,6 +9,9 @@
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    /* Login design: button text in Inter, field text in Lato. */
+    --font-inter: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-lato: 'Lato', ui-sans-serif, system-ui, sans-serif;
 
     --color-ring: var(--ring);
     --color-input: var(--input);
@@ -39,6 +42,12 @@
     --color-warning: var(--warning);
     --color-warning-soft: var(--warning-soft);
     --color-track: var(--track);
+    --color-brand: var(--brand);
+    --color-brand-hover: var(--brand-hover);
+    --color-label: var(--label);
+    --color-subtle: var(--subtle);
+    --color-placeholder: var(--placeholder);
+    --color-danger-tint: var(--danger-tint);
 
     --color-chart-1: var(--chart-1);
     --color-chart-2: var(--chart-2);
@@ -74,6 +83,9 @@
     --secondary-foreground: #0039c7;
     --accent: #eef3ff;
     --accent-foreground: #0039c7;
+    /* Login button (#0040C1 in the design) */
+    --brand: #0040c1;
+    --brand-hover: #00359e;
 
     /* Neutrals */
     --muted: #eef1f6;
@@ -82,6 +94,9 @@
     --input: #d0d5dd;
     --ring: #6b8ef0;
     --track: #e4e7ec;
+    --label: #344054;
+    --subtle: #475467;
+    --placeholder: #98a2b3;
 
     /* Status tones */
     --info: #2563eb;
@@ -90,6 +105,7 @@
     --success-soft: #dcfae6;
     --danger: #b42318;
     --danger-soft: #fee4e2;
+    --danger-tint: #fffbfa;
     --destructive: #b42318;
     --warning: #f5b800;
     --warning-soft: #fff6d6;

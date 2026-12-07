@@ -1,42 +1,21 @@
 import { usePage } from '@inertiajs/react';
 import type { Role, User } from '@/types/auth';
 
-const ROLES: Role[] = ['admin', 'pimpinan', 'wilayah'];
-const STORAGE_KEY = 'dev-role';
-
-function readDevRole(): Role | null {
-    try {
-        const requested = new URLSearchParams(window.location.search).get('as');
-
-        if (requested && (ROLES as string[]).includes(requested)) {
-            sessionStorage.setItem(STORAGE_KEY, requested);
-        }
-
-        const stored = sessionStorage.getItem(STORAGE_KEY);
-
-        return stored && (ROLES as string[]).includes(stored)
-            ? (stored as Role)
-            : null;
-    } catch {
-        return null;
-    }
+/** Logged-in user shared by the server, or `null` for a guest. */
+export function useAuthUser(): User | null {
+    return usePage<{ auth: { user: User | null } }>().props.auth.user;
 }
 
 /**
- * Current user's role. Until `feat/auth-scope` shares the real user, local
- * development can switch role with `?as=admin|pimpinan|wilayah`
- * (default `pimpinan`), remembered for the browser session. The override is ignored in production builds.
+ * Current user's role, or `null` for a guest. There is no default role and no
+ * client-side override: the role always comes from the server session.
+ * Use it only to shape the UI; the server checks access on every route.
  */
-export function useRole(): Role {
-    const { auth } = usePage<{ auth: { user: User | null } }>().props;
+export function useRole(): Role | null {
+    return useAuthUser()?.role ?? null;
+}
 
-    if (auth.user) {
-        return auth.user.role;
-    }
-
-    if (import.meta.env.DEV && typeof window !== 'undefined') {
-        return readDevRole() ?? 'pimpinan';
-    }
-
-    return 'pimpinan';
+/** Whether the current user may upload data (Admin BKAD, Wilayah/OPD). */
+export function useCanUpload(): boolean {
+    return useAuthUser()?.canUpload ?? false;
 }
