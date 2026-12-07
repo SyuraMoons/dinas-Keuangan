@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -35,11 +36,22 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
-            // Placeholder until `feat/auth-scope` shares the real user.
-            'auth' => ['user' => null],
+            // Only what the UI needs. The role decides the layout (e.g. the
+            // upload strip); the server still checks it on every route.
+            'auth' => [
+                'user' => $user instanceof User ? [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'username' => $user->username,
+                    'role' => $user->role?->value,
+                    'canUpload' => $user->canUpload(),
+                ] : null,
+            ],
         ];
     }
 }

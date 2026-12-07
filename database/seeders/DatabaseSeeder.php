@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -12,14 +13,22 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed the application's database.
+     *
+     * Demo accounts (password "password") exist only outside production, so
+     * the team can try each role locally. Real accounts are made by Admin BKAD.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (app()->isProduction()) {
+            return;
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach (Role::cases() as $role) {
+            User::factory()->create([
+                'name' => "Demo {$role->label()}",
+                'username' => $role->value,
+                'role' => $role,
+            ]);
+        }
     }
 }
