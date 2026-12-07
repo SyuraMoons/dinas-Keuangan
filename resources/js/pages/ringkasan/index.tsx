@@ -1,19 +1,12 @@
 import { Head } from '@inertiajs/react';
-import {
-    Landmark,
-    FilePlus,
-    MessageSquare,
-    Plus,
-    ReceiptText,
-    Tag,
-} from 'lucide-react';
+import { FilePlus, MessageSquare, Plus, Tag } from 'lucide-react';
 import { toast } from 'sonner';
 import { ProgressCard } from '@/components/dashboard/progress-card';
 import { SectionCard } from '@/components/dashboard/section-card';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { StatCardGroup } from '@/components/dashboard/stat-card-group';
 import { Button } from '@/components/ui/button';
-import { useRole } from '@/hooks/use-role';
+import { useCanUpload } from '@/hooks/use-role';
 import AppLayout from '@/layouts/app-layout';
 import { asetDaerah, pajakPbb, realisasiAnggaran } from '@/routes';
 import type { RingkasanProps } from '@/types/ringkasan';
@@ -37,7 +30,9 @@ function KomentarButton() {
 
 export default function Ringkasan(props: Partial<RingkasanProps>) {
     const data: RingkasanProps = { ...ringkasanMock, ...props };
-    const role = useRole();
+    // Homepage 1 (Admin BKAD, Wilayah/OPD) has the upload strip;
+    // Homepage 2 (Pimpinan) is the same page without it.
+    const canUpload = useCanUpload();
 
     return (
         <>
@@ -46,9 +41,7 @@ export default function Ringkasan(props: Partial<RingkasanProps>) {
                 dataDate={data.dataDate}
                 floatingAction={<KomentarButton />}
             >
-                {role === 'admin' ? (
-                    <FilterStrip filters={data.filters} />
-                ) : null}
+                {canUpload ? <FilterStrip filters={data.filters} /> : null}
 
                 <StatCardGroup>
                     <StatCard
@@ -84,30 +77,6 @@ export default function Ringkasan(props: Partial<RingkasanProps>) {
                         iconTone="warning"
                         value={data.nilaiAset}
                         footer={{ kind: 'caption', text: 'Dari saldo awal' }}
-                    />
-                </StatCardGroup>
-
-                {/* Not in Figma yet: agree the final layout with the designer. */}
-                <StatCardGroup className="xl:grid-cols-4">
-                    <StatCard
-                        title="Pajak Daerah"
-                        icon={Landmark}
-                        value={data.pajakDaerah.realisasi}
-                        total={data.pajakDaerah.target}
-                        footer={{
-                            kind: 'percent',
-                            value: data.pajakDaerah.persen,
-                        }}
-                    />
-                    <StatCard
-                        title="Sisa Piutang PBB"
-                        icon={ReceiptText}
-                        iconTone="danger"
-                        value={data.sisaPiutangPbb}
-                        footer={{
-                            kind: 'caption',
-                            text: 'Potensi penerimaan tersisa',
-                        }}
                     />
                 </StatCardGroup>
 

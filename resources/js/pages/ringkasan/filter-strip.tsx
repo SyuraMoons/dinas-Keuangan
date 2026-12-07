@@ -16,7 +16,10 @@ function Item({ label, value }: { label: string; value: string }) {
     );
 }
 
-/** Admin-only header strip: upload shortcut plus the active filters. */
+/**
+ * Upload shortcut plus the active filters. Shown only to roles that may upload
+ * (Admin BKAD, Wilayah/OPD); the upload route itself is guarded on the server.
+ */
 export function FilterStrip({
     filters,
 }: {

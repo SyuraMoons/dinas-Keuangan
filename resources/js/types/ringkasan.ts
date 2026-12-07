@@ -20,8 +20,6 @@ export type RingkasanProps = {
     surplus: Money;
     /** Nilai Aset Daerah, taken from the OPD-00 row, never summed. */
     nilaiAset: Money;
-    pajakDaerah: { realisasi: Money; target: Money; persen: number };
-    sisaPiutangPbb: Money;
     pbb: {
         persenRealisasi: number;
         terealisasi: Money;

@@ -20,13 +20,6 @@ export const ringkasanMock: RingkasanProps = {
     },
     surplus: '117670000000.00',
     nilaiAset: '8720000000000.00',
-    // Not in Figma yet: placeholder numbers.
-    pajakDaerah: {
-        realisasi: '120500000000.00',
-        target: '250000000000.00',
-        persen: 48.2,
-    },
-    sisaPiutangPbb: '6440000000.00',
     pbb: {
         persenRealisasi: 75.69,
         terealisasi: '20060000000.00',
