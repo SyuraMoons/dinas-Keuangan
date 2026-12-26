@@ -54,6 +54,15 @@
     --color-chart-3: var(--chart-3);
     --color-chart-4: var(--chart-4);
     --color-chart-5: var(--chart-5);
+    --color-chart-blue: var(--chart-blue);
+    --color-chart-blue-strong: var(--chart-blue-strong);
+    --color-chart-green: var(--chart-green);
+    --color-chart-yellow: var(--chart-yellow);
+    --color-chart-red: var(--chart-red);
+    --color-chart-purple: var(--chart-purple);
+    --color-chart-pink: var(--chart-pink);
+    --color-panel: var(--panel);
+    --color-danger-light: var(--danger-light);
 
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
@@ -72,6 +81,8 @@
     --foreground: #101828;
     --card: #fdfdff;
     --card-foreground: #101828;
+    /* Inner boxes inside a section card (tables, charts) */
+    --panel: #f8fafc;
     --popover: #ffffff;
     --popover-foreground: #101828;
 
@@ -106,6 +117,8 @@
     --danger: #b42318;
     --danger-soft: #fee4e2;
     --danger-tint: #fffbfa;
+    /* Lightest end of the kalurahan ranking colour scale */
+    --danger-light: #fecdca;
     --destructive: #b42318;
     --warning: #f5b800;
     --warning-soft: #fff6d6;
@@ -116,6 +129,15 @@
     --chart-3: #f5b800;
     --chart-4: #f97066;
     --chart-5: #98a2b3;
+    /* Detail pages (Realisasi Anggaran, Aset Daerah, Pajak PBB) */
+    --chart-blue: #528bff;
+    --chart-blue-strong: #004eeb;
+    --chart-green: #3ccb7f;
+    --chart-yellow: #ffce56;
+    --chart-red: #f97066;
+    --chart-purple: #c965ff;
+    --chart-pink: #ff94e4;
+    --chart-grid: #eef1f6;
 
     --radius: 0.75rem;
 }

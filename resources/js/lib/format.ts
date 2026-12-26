@@ -38,11 +38,15 @@ function decimal(value: number, maxDigits: number, minDigits = 0): string {
  * formatRupiah(450000)                    // "Rp450.000"
  * formatRupiah(0)                         // "Rp0"
  * formatRupiah(117670000000, { signed })  // "+Rp117,67 M"
+ * formatRupiah(2600000000000, { compact }) // "Rp2,6 T" (chart axes)
  * formatRupiah('abc')                     // "-"
  */
 export function formatRupiah(
     value: Numeric,
-    { signed = false }: { signed?: boolean } = {},
+    {
+        signed = false,
+        compact = false,
+    }: { signed?: boolean; compact?: boolean } = {},
 ): string {
     const amount = toNumber(value);
 
@@ -56,6 +60,11 @@ export function formatRupiah(
 
     if (!unit) {
         return `${sign}Rp${decimal(abs, 0)}`;
+    }
+
+    if (compact) {
+        // Axis labels: at most one decimal, trailing zero dropped ("Rp2,6 T").
+        return `${sign}Rp${decimal(abs / unit.threshold, 1)}${unit.suffix}`;
     }
 
     // Whole units drop the decimals ("Rp420 M"), otherwise keep two ("Rp8,72 T").
@@ -74,6 +83,20 @@ export function formatPercent(value: Numeric, digits = 2): string {
     }
 
     return `${decimal(amount, digits, digits)}%`;
+}
+
+/**
+ * Share or ranking percent with at most one decimal, trailing zero dropped.
+ * formatShare(24.7) // "24,7%"   formatShare(4) // "4%"
+ */
+export function formatShare(value: Numeric): string {
+    const amount = toNumber(value);
+
+    if (amount === null) {
+        return FALLBACK;
+    }
+
+    return `${decimal(amount, 1)}%`;
 }
 
 /** Plain integer-style number with thousands separators. formatNumber(369734) // "369.734" */
